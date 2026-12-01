@@ -11,25 +11,48 @@ const { toListItem, toDetail } = require('../services/catalog');
 const SORTS = { asc: { price: 1 }, desc: { price: -1 }, off: { discount: -1, price: 1 } };
 const num = v => (v === undefined || v === '' ? undefined : Number(v));
 
+function toArray(val) {
+  if (!val) return [];
+  if (Array.isArray(val)) return val.flatMap(v => String(v).split(',')).map(s => s.trim()).filter(Boolean);
+  return String(val).split(',').map(s => s.trim()).filter(Boolean);
+}
+
 async function buildFilter(query) {
   const filter = {};
+
   if (query.category) {
     const cat = await Category.findOne({ slug: String(query.category) });
     filter.category = cat ? cat._id : null;
   }
-  if (query.brand) filter.brand = { $in: String(query.brand).split(',').map(b => new RegExp(`^${escapeRegex(b.trim())}$`, 'i')) };
+
+  const brands = toArray(query.brand);
+  if (brands.length > 0) {
+    filter.brand = { $in: brands.map(b => new RegExp(`^${escapeRegex(b)}$`, 'i')) };
+  }
+
+  const rams = toArray(query.ram);
+  if (rams.length > 0) {
+    filter['specs.RAM'] = { $in: rams.map(r => new RegExp(escapeRegex(r), 'i')) };
+  }
+
   if (query.q) {
     const words = plain(query.q).split(/\s+/).filter(Boolean);
     if (words.length) filter.$and = words.map(w => ({ searchKey: new RegExp(escapeRegex(w)) }));
   }
+
   const min = num(query.minPrice), max = num(query.maxPrice);
   if (Number.isFinite(min) || Number.isFinite(max)) {
     filter.price = {};
     if (Number.isFinite(min)) filter.price.$gte = min;
     if (Number.isFinite(max)) filter.price.$lte = max;
   }
+
   if (query.featured === 'true') filter.featured = true;
-  if (query.inStock === 'true' && ['hn', 'hcm'].includes(query.city)) filter[`stock.${query.city}`] = { $gt: 0 };
+
+  if (query.inStock === 'true' && ['hn', 'hcm'].includes(query.city)) {
+    filter[`stock.${query.city}`] = { $gt: 0 };
+  }
+
   return filter;
 }
 
@@ -37,10 +60,16 @@ exports.list = asyncHandler(async (req, res) => {
   const filter = await buildFilter(req.query);
   const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), 100);
   const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+
   const [rows, total] = await Promise.all([
-    Product.find(filter).populate('category').sort(SORTS[req.query.sort] || { code: 1, createdAt: 1 }).skip((page - 1) * limit).limit(limit),
+    Product.find(filter)
+      .populate('category')
+      .sort(SORTS[req.query.sort] || { code: 1, createdAt: 1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
     Product.countDocuments(filter),
   ]);
+
   res.json({ items: rows.map(toListItem), total, page, limit, pages: Math.ceil(total / limit) });
 });
 
