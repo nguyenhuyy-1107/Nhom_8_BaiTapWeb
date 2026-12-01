@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { api, errorText } from '../api';
+import Icon from '../components/Icon';
 import { useAuth } from '../context/AuthContext';
+import { addItem } from '../store/cartSlice';
 import { CITIES, dateVi, stars, vnd } from '../utils/format';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 
@@ -72,9 +74,13 @@ function Reviews({ productId, onChanged }) {
 
 export default function ProductDetail() {
   const { id } = useParams();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const city = useSelector(s => s.settings.city);
   const [state, setState] = useState({ status: 'loading', product: null, error: '' });
   const [picture, setPicture] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [addedMsg, setAddedMsg] = useState(false);
   useDocumentTitle(state.product?.name);
 
   const load = useCallback(() => {
@@ -85,7 +91,7 @@ export default function ProductDetail() {
     return () => ctrl.abort();
   }, [id]);
 
-  useEffect(() => { setState({ status: 'loading', product: null, error: '' }); setPicture(0); return load(); }, [load]);
+  useEffect(() => { setState({ status: 'loading', product: null, error: '' }); setPicture(0); setQty(1); setAddedMsg(false); return load(); }, [load]);
 
   const { status, product: p } = state;
   const crumbs = tail => (
@@ -95,6 +101,34 @@ export default function ProductDetail() {
   if (status === 'loading') return <>{crumbs(null)}<div className="panel state" role="status"><b>Đang lấy ảnh và thông số…</b></div></>;
   if (status === 'missing') return <>{crumbs(null)}<div className="panel state"><b>Không tìm thấy sản phẩm này.</b><Link className="primary" to="/products">Xem tất cả sản phẩm</Link></div></>;
   if (status === 'failed') return <>{crumbs(null)}<div className="panel state" role="alert"><b>Không tải được thông tin sản phẩm.</b><span>{state.error}</span><button className="primary" type="button" onClick={load}>Thử lại</button></div></>;
+
+  const available = p.stock?.[city] || 0;
+  const safeQty = available > 0 ? Math.min(qty, available) : 1;
+
+  const buildPayload = () => ({
+    id: p.id,
+    name: p.name,
+    brand: p.brand,
+    price: p.price,
+    oldPrice: p.oldPrice,
+    image: p.images?.[0] || '',
+    stock: p.stock,
+    maxStock: available,
+    qty: safeQty,
+  });
+
+  const handleAddToCart = () => {
+    if (!available) return;
+    dispatch(addItem(buildPayload()));
+    setAddedMsg(true);
+    setTimeout(() => setAddedMsg(false), 2500);
+  };
+
+  const handleBuyNow = () => {
+    if (!available) return;
+    dispatch(addItem(buildPayload()));
+    navigate('/checkout');
+  };
 
   return (
     <>
@@ -122,6 +156,45 @@ export default function ProductDetail() {
                 <div key={k} className={`city-row${k === city ? ' on' : ''}`}><span>{v}</span><b>{p.stock[k] ? `Còn ${p.stock[k]} sản phẩm` : 'Tạm hết'}</b></div>
               ))}
             </div>
+
+            <div className="buy-box">
+              {available > 0 && (
+                <div className="qty-row">
+                  <span>Số lượng:</span>
+                  <div className="qty-ctrl">
+                    <button type="button" aria-label="Giảm số lượng" disabled={safeQty <= 1} onClick={() => setQty(q => Math.max(1, q - 1))}>−</button>
+                    <input
+                      type="number"
+                      min="1"
+                      max={available}
+                      value={safeQty}
+                      aria-label="Số lượng mua"
+                      onChange={e => setQty(Math.min(available, Math.max(1, Number(e.target.value) || 1)))}
+                    />
+                    <button type="button" aria-label="Tăng số lượng" disabled={safeQty >= available} onClick={() => setQty(q => Math.min(available, q + 1))}>+</button>
+                  </div>
+                  <small className="muted-txt">(Tối đa {available} tại {CITIES[city]})</small>
+                </div>
+              )}
+
+              <div className="buy-actions">
+                <button className="btn-outline" type="button" disabled={!available} onClick={handleAddToCart}>
+                  <Icon id="cart" /> {available ? 'Thêm vào giỏ hàng' : `Tạm hết tại ${CITIES[city]}`}
+                </button>
+                {available > 0 && (
+                  <button className="primary buy-now-btn" type="button" onClick={handleBuyNow}>
+                    Mua ngay
+                  </button>
+                )}
+              </div>
+
+              {addedMsg && (
+                <p className="cart-toast" role="status">
+                  ✓ Đã thêm <b>{safeQty}</b> sản phẩm vào giỏ hàng. <Link className="link" to="/cart">Xem giỏ hàng →</Link>
+                </p>
+              )}
+            </div>
+
             <p className="note">{sourceNote(p.source)}</p>
           </div>
         </div>

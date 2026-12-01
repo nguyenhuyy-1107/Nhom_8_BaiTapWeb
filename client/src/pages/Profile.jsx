@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api, errorText } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { dateVi } from '../utils/format';
@@ -26,7 +27,10 @@ export default function Profile() {
         {msg.text && <p className={msg.type === 'error' ? 'error' : 'ok'} role="status">{msg.text}</p>}
         <button className="primary">Lưu thay đổi</button>
       </form>
-      <button className="link" type="button" onClick={logout}>Đăng xuất</button>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Link className="link" to="/orders">Xem lịch sử đơn hàng →</Link>
+        <button className="link danger" type="button" onClick={logout}>Đăng xuất</button>
+      </div>
     </div>
   );
 }
