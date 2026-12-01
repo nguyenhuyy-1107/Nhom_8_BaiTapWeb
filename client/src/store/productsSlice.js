@@ -1,38 +1,116 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { api } from '../api';
 
-const query = params => new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '' && v != null)).toString();
+export const fetchProducts = createAsyncThunk(
+  'products/fetchProducts',
+  async ({ params = {}, append = false } = {}, { rejectWithValue }) => {
+    try {
+      const searchParams = new URLSearchParams();
 
-export const fetchProducts = createAsyncThunk('products/fetch', ({ params }, { signal }) => api(`/products?${query(params)}`, { signal }));
-export const fetchFeatured = createAsyncThunk('products/featured', () => api('/products/featured'));
-export const fetchCategories = createAsyncThunk('products/categories', () => api('/categories'));
+      Object.entries(params).forEach(([key, value]) => {
+        if (Array.isArray(value)) {
+          value.forEach(val => val && searchParams.append(key, val));
+        } else if (value !== undefined && value !== null && value !== '') {
+          searchParams.set(key, value);
+        }
+      });
 
-const slice = createSlice({
+      const queryString = searchParams.toString();
+      const endpoint = queryString ? `/products?${queryString}` : '/products';
+      
+      const data = await api(endpoint);
+      return { data, append };
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.error || err.message || 'Không thể tải danh sách sản phẩm');
+    }
+  }
+);
+
+export const fetchCategories = createAsyncThunk(
+  'products/fetchCategories',
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await api('/categories');
+      return data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.error || err.message || 'Không thể tải danh mục');
+    }
+  }
+);
+
+export const fetchFeatured = createAsyncThunk(
+  'products/fetchFeatured',
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await api('/products/featured');
+      return data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.error || err.message || 'Không thể tải sản phẩm nổi bật');
+    }
+  }
+);
+
+const productsSlice = createSlice({
   name: 'products',
   initialState: {
-    items: [], total: 0, page: 1, pages: 0, status: 'idle', appending: false, error: null, currentRequest: null,
-    featured: [], featuredStatus: 'idle',
+    items: [],
+    featured: [],
+    total: 0,
+    page: 1,
+    pages: 1,
     categories: [],
+    status: 'idle',
+    appending: false,
+    error: null,
   },
   reducers: {},
-  extraReducers: b => {
-    b.addCase(fetchProducts.pending, (s, a) => {
-      s.status = 'loading'; s.error = null; s.currentRequest = a.meta.requestId; s.appending = Boolean(a.meta.arg.append);
-    });
-    b.addCase(fetchProducts.fulfilled, (s, a) => {
-      if (a.meta.requestId !== s.currentRequest) return;
-      s.items = a.meta.arg.append ? [...s.items, ...a.payload.items] : a.payload.items;
-      Object.assign(s, { total: a.payload.total, page: a.payload.page, pages: a.payload.pages, status: 'succeeded', appending: false });
-    });
-    b.addCase(fetchProducts.rejected, (s, a) => {
-      if (a.meta.requestId !== s.currentRequest) return;
-      s.status = 'failed'; s.appending = false; s.error = a.error.message;
-    });
-    b.addCase(fetchFeatured.pending, s => { s.featuredStatus = 'loading'; });
-    b.addCase(fetchFeatured.fulfilled, (s, a) => { s.featured = a.payload; s.featuredStatus = 'succeeded'; });
-    b.addCase(fetchFeatured.rejected, s => { s.featuredStatus = 'failed'; });
-    b.addCase(fetchCategories.fulfilled, (s, a) => { s.categories = a.payload; });
+  extraReducers: (builder) => {
+    builder
+      // Lấy danh sách sản phẩm & bộ lọc
+      .addCase(fetchProducts.pending, (state, action) => {
+        if (action.meta.arg?.append) {
+          state.appending = true;
+        } else {
+          state.status = 'loading';
+        }
+        state.error = null;
+      })
+      .addCase(fetchProducts.fulfilled, (state, action) => {
+        const { items = [], total = 0, page = 1, pages = 1 } = action.payload.data || {};
+        state.status = 'succeeded';
+        state.appending = false;
+        state.total = total;
+        state.page = page;
+        state.pages = pages;
+        if (action.payload.append) {
+          state.items = [...state.items, ...items];
+        } else {
+          state.items = items;
+        }
+      })
+      .addCase(fetchProducts.rejected, (state, action) => {
+        state.status = 'failed';
+        state.appending = false;
+        state.error = action.payload;
+      })
+      // Lấy danh mục
+      .addCase(fetchCategories.fulfilled, (state, action) => {
+        state.categories = action.payload || [];
+      })
+      // Lấy sản phẩm nổi bật cho Trang chủ
+      .addCase(fetchFeatured.pending, (state) => {
+        state.status = 'loading';
+        state.error = null;
+      })
+      .addCase(fetchFeatured.fulfilled, (state, action) => {
+        state.status = 'succeeded';
+        state.featured = action.payload || [];
+      })
+      .addCase(fetchFeatured.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.payload;
+      });
   },
 });
 
-export default slice.reducer;
+export default productsSlice.reducer;
