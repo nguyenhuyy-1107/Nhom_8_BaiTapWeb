@@ -1,0 +1,1839 @@
+{
+ "users": [
+  {
+   "name": "Nguyễn Văn Hùng",
+   "email": "khach1@review.hh.local"
+  },
+  {
+   "name": "Trần Thị Mai",
+   "email": "khach2@review.hh.local"
+  },
+  {
+   "name": "Lê Quang Huy",
+   "email": "khach3@review.hh.local"
+  },
+  {
+   "name": "Phạm Thu Hà",
+   "email": "khach4@review.hh.local"
+  },
+  {
+   "name": "Hoàng Minh Tuấn",
+   "email": "khach5@review.hh.local"
+  },
+  {
+   "name": "Vũ Ngọc Anh",
+   "email": "khach6@review.hh.local"
+  },
+  {
+   "name": "Đặng Thanh Tùng",
+   "email": "khach7@review.hh.local"
+  },
+  {
+   "name": "Bùi Khánh Linh",
+   "email": "khach8@review.hh.local"
+  },
+  {
+   "name": "Đỗ Hải Nam",
+   "email": "khach9@review.hh.local"
+  },
+  {
+   "name": "Ngô Bảo Châu",
+   "email": "khach10@review.hh.local"
+  },
+  {
+   "name": "Dương Quốc Bảo",
+   "email": "khach11@review.hh.local"
+  },
+  {
+   "name": "Lý Phương Thảo",
+   "email": "khach12@review.hh.local"
+  }
+ ],
+ "reviews": [
+  {
+   "code": 1,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 89
+  },
+  {
+   "code": 1,
+   "user": "khach5@review.hh.local",
+   "rating": 3,
+   "comment": "Cũng được, nhưng kỳ vọng ban đầu cao hơn một chút.",
+   "daysAgo": 61
+  },
+  {
+   "code": 1,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 61
+  },
+  {
+   "code": 1,
+   "user": "khach2@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, màn hình đẹp. Sạc hơi chậm so với đối thủ.",
+   "daysAgo": 40
+  },
+  {
+   "code": 1,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 83
+  },
+  {
+   "code": 2,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 79
+  },
+  {
+   "code": 2,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 69
+  },
+  {
+   "code": 2,
+   "user": "khach3@review.hh.local",
+   "rating": 5,
+   "comment": "Màn hình sáng đẹp, chơi game không giật lag. Rất đáng mua.",
+   "daysAgo": 84
+  },
+  {
+   "code": 2,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 69
+  },
+  {
+   "code": 3,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Máy mượt, camera chụp đẹp, pin dùng thoải mái cả ngày.",
+   "daysAgo": 84
+  },
+  {
+   "code": 3,
+   "user": "khach3@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 75
+  },
+  {
+   "code": 4,
+   "user": "khach7@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 74
+  },
+  {
+   "code": 4,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Cầm chắc tay, hoàn thiện tốt, sạc nhanh hơn mình nghĩ.",
+   "daysAgo": 11
+  },
+  {
+   "code": 4,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, màn hình đẹp. Sạc hơi chậm so với đối thủ.",
+   "daysAgo": 2
+  },
+  {
+   "code": 5,
+   "user": "khach8@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 66
+  },
+  {
+   "code": 5,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 47
+  },
+  {
+   "code": 5,
+   "user": "khach3@review.hh.local",
+   "rating": 5,
+   "comment": "Cầm chắc tay, hoàn thiện tốt, sạc nhanh hơn mình nghĩ.",
+   "daysAgo": 51
+  },
+  {
+   "code": 5,
+   "user": "khach12@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 6
+  },
+  {
+   "code": 6,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 2
+  },
+  {
+   "code": 6,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 89
+  },
+  {
+   "code": 6,
+   "user": "khach10@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 79
+  },
+  {
+   "code": 6,
+   "user": "khach9@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 16
+  },
+  {
+   "code": 6,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 9
+  },
+  {
+   "code": 7,
+   "user": "khach12@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, màn hình đẹp. Sạc hơi chậm so với đối thủ.",
+   "daysAgo": 40
+  },
+  {
+   "code": 7,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 41
+  },
+  {
+   "code": 8,
+   "user": "khach5@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, màn hình đẹp. Sạc hơi chậm so với đối thủ.",
+   "daysAgo": 3
+  },
+  {
+   "code": 8,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 58
+  },
+  {
+   "code": 8,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 64
+  },
+  {
+   "code": 9,
+   "user": "khach3@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 69
+  },
+  {
+   "code": 9,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 2
+  },
+  {
+   "code": 9,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 57
+  },
+  {
+   "code": 10,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 89
+  },
+  {
+   "code": 10,
+   "user": "khach10@review.hh.local",
+   "rating": 5,
+   "comment": "Màn hình sáng đẹp, chơi game không giật lag. Rất đáng mua.",
+   "daysAgo": 38
+  },
+  {
+   "code": 11,
+   "user": "khach8@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 13
+  },
+  {
+   "code": 11,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 90
+  },
+  {
+   "code": 11,
+   "user": "khach6@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 65
+  },
+  {
+   "code": 11,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 69
+  },
+  {
+   "code": 11,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Máy mượt, camera chụp đẹp, pin dùng thoải mái cả ngày.",
+   "daysAgo": 33
+  },
+  {
+   "code": 12,
+   "user": "khach3@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 46
+  },
+  {
+   "code": 12,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Camera đẹp, pin ổn. Máy hơi nóng khi chơi game lâu.",
+   "daysAgo": 67
+  },
+  {
+   "code": 12,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 19
+  },
+  {
+   "code": 13,
+   "user": "khach9@review.hh.local",
+   "rating": 3,
+   "comment": "Cũng được, nhưng kỳ vọng ban đầu cao hơn một chút.",
+   "daysAgo": 3
+  },
+  {
+   "code": 13,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 15
+  },
+  {
+   "code": 13,
+   "user": "khach1@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 15
+  },
+  {
+   "code": 13,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 36
+  },
+  {
+   "code": 13,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 73
+  },
+  {
+   "code": 14,
+   "user": "khach11@review.hh.local",
+   "rating": 3,
+   "comment": "Máy dùng được, pin chỉ tầm trung, camera ban đêm chưa thật sự ấn tượng.",
+   "daysAgo": 90
+  },
+  {
+   "code": 14,
+   "user": "khach12@review.hh.local",
+   "rating": 3,
+   "comment": "Cũng được, nhưng kỳ vọng ban đầu cao hơn một chút.",
+   "daysAgo": 81
+  },
+  {
+   "code": 14,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 8
+  },
+  {
+   "code": 14,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Màn hình sáng đẹp, chơi game không giật lag. Rất đáng mua.",
+   "daysAgo": 60
+  },
+  {
+   "code": 15,
+   "user": "khach7@review.hh.local",
+   "rating": 3,
+   "comment": "Tạm được so với giá tiền, không có gì quá nổi bật.",
+   "daysAgo": 50
+  },
+  {
+   "code": 15,
+   "user": "khach3@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 5
+  },
+  {
+   "code": 15,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 13
+  },
+  {
+   "code": 15,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 62
+  },
+  {
+   "code": 16,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 10
+  },
+  {
+   "code": 16,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 1
+  },
+  {
+   "code": 16,
+   "user": "khach9@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 14
+  },
+  {
+   "code": 16,
+   "user": "khach10@review.hh.local",
+   "rating": 5,
+   "comment": "Cầm chắc tay, hoàn thiện tốt, sạc nhanh hơn mình nghĩ.",
+   "daysAgo": 34
+  },
+  {
+   "code": 17,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Màn hình sáng đẹp, chơi game không giật lag. Rất đáng mua.",
+   "daysAgo": 72
+  },
+  {
+   "code": 17,
+   "user": "khach3@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 67
+  },
+  {
+   "code": 17,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 27
+  },
+  {
+   "code": 17,
+   "user": "khach6@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 41
+  },
+  {
+   "code": 18,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 79
+  },
+  {
+   "code": 18,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Máy mượt, camera chụp đẹp, pin dùng thoải mái cả ngày.",
+   "daysAgo": 48
+  },
+  {
+   "code": 19,
+   "user": "khach2@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, màn hình đẹp. Sạc hơi chậm so với đối thủ.",
+   "daysAgo": 57
+  },
+  {
+   "code": 19,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Cầm chắc tay, hoàn thiện tốt, sạc nhanh hơn mình nghĩ.",
+   "daysAgo": 87
+  },
+  {
+   "code": 20,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Máy mượt, camera chụp đẹp, pin dùng thoải mái cả ngày.",
+   "daysAgo": 84
+  },
+  {
+   "code": 20,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Cầm chắc tay, hoàn thiện tốt, sạc nhanh hơn mình nghĩ.",
+   "daysAgo": 45
+  },
+  {
+   "code": 20,
+   "user": "khach4@review.hh.local",
+   "rating": 3,
+   "comment": "Tạm được so với giá tiền, không có gì quá nổi bật.",
+   "daysAgo": 89
+  },
+  {
+   "code": 21,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 5
+  },
+  {
+   "code": 21,
+   "user": "khach9@review.hh.local",
+   "rating": 3,
+   "comment": "Dùng bình thường, giao hàng ổn. Mong hãng cải thiện thêm.",
+   "daysAgo": 19
+  },
+  {
+   "code": 21,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Màn hình sáng đẹp, chơi game không giật lag. Rất đáng mua.",
+   "daysAgo": 66
+  },
+  {
+   "code": 22,
+   "user": "khach5@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 18
+  },
+  {
+   "code": 22,
+   "user": "khach7@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, màn hình đẹp. Sạc hơi chậm so với đối thủ.",
+   "daysAgo": 90
+  },
+  {
+   "code": 22,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 74
+  },
+  {
+   "code": 22,
+   "user": "khach3@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 33
+  },
+  {
+   "code": 23,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 42
+  },
+  {
+   "code": 23,
+   "user": "khach2@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 86
+  },
+  {
+   "code": 23,
+   "user": "khach11@review.hh.local",
+   "rating": 3,
+   "comment": "Máy dùng được, pin chỉ tầm trung, camera ban đêm chưa thật sự ấn tượng.",
+   "daysAgo": 38
+  },
+  {
+   "code": 24,
+   "user": "khach10@review.hh.local",
+   "rating": 3,
+   "comment": "Dùng bình thường, giao hàng ổn. Mong hãng cải thiện thêm.",
+   "daysAgo": 36
+  },
+  {
+   "code": 24,
+   "user": "khach12@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 70
+  },
+  {
+   "code": 25,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 51
+  },
+  {
+   "code": 25,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 19
+  },
+  {
+   "code": 25,
+   "user": "khach7@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 44
+  },
+  {
+   "code": 25,
+   "user": "khach3@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 47
+  },
+  {
+   "code": 26,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Pin trâu, mỏng nhẹ, mang đi học đi làm rất tiện.",
+   "daysAgo": 13
+  },
+  {
+   "code": 26,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Máy chạy nhanh, màn hình đẹp, bàn phím gõ êm. Làm việc cả ngày vẫn mát.",
+   "daysAgo": 29
+  },
+  {
+   "code": 26,
+   "user": "khach3@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 81
+  },
+  {
+   "code": 27,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 19
+  },
+  {
+   "code": 27,
+   "user": "khach3@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 40
+  },
+  {
+   "code": 27,
+   "user": "khach10@review.hh.local",
+   "rating": 3,
+   "comment": "Cũng được, nhưng kỳ vọng ban đầu cao hơn một chút.",
+   "daysAgo": 21
+  },
+  {
+   "code": 27,
+   "user": "khach7@review.hh.local",
+   "rating": 3,
+   "comment": "Làm việc văn phòng ổn, pin dùng được khoảng 4–5 tiếng, hơi nặng.",
+   "daysAgo": 22
+  },
+  {
+   "code": 28,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 77
+  },
+  {
+   "code": 28,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Cấu hình mạnh, mở nhiều ứng dụng cùng lúc vẫn mượt.",
+   "daysAgo": 65
+  },
+  {
+   "code": 28,
+   "user": "khach1@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, loa hơi nhỏ. Nhìn chung rất hài lòng.",
+   "daysAgo": 49
+  },
+  {
+   "code": 28,
+   "user": "khach3@review.hh.local",
+   "rating": 3,
+   "comment": "Tạm được so với giá tiền, không có gì quá nổi bật.",
+   "daysAgo": 18
+  },
+  {
+   "code": 29,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 37
+  },
+  {
+   "code": 29,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 75
+  },
+  {
+   "code": 29,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Cấu hình mạnh, mở nhiều ứng dụng cùng lúc vẫn mượt.",
+   "daysAgo": 68
+  },
+  {
+   "code": 29,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Pin trâu, mỏng nhẹ, mang đi học đi làm rất tiện.",
+   "daysAgo": 70
+  },
+  {
+   "code": 30,
+   "user": "khach4@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 82
+  },
+  {
+   "code": 30,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Máy chạy nhanh, màn hình đẹp, bàn phím gõ êm. Làm việc cả ngày vẫn mát.",
+   "daysAgo": 17
+  },
+  {
+   "code": 30,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 36
+  },
+  {
+   "code": 30,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 64
+  },
+  {
+   "code": 30,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 67
+  },
+  {
+   "code": 31,
+   "user": "khach9@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 1
+  },
+  {
+   "code": 31,
+   "user": "khach1@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, loa hơi nhỏ. Nhìn chung rất hài lòng.",
+   "daysAgo": 34
+  },
+  {
+   "code": 32,
+   "user": "khach6@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 65
+  },
+  {
+   "code": 32,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Pin trâu, mỏng nhẹ, mang đi học đi làm rất tiện.",
+   "daysAgo": 4
+  },
+  {
+   "code": 32,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 80
+  },
+  {
+   "code": 33,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 71
+  },
+  {
+   "code": 33,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 43
+  },
+  {
+   "code": 33,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, loa hơi nhỏ. Nhìn chung rất hài lòng.",
+   "daysAgo": 28
+  },
+  {
+   "code": 34,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Pin trâu, mỏng nhẹ, mang đi học đi làm rất tiện.",
+   "daysAgo": 54
+  },
+  {
+   "code": 34,
+   "user": "khach6@review.hh.local",
+   "rating": 3,
+   "comment": "Cũng được, nhưng kỳ vọng ban đầu cao hơn một chút.",
+   "daysAgo": 83
+  },
+  {
+   "code": 34,
+   "user": "khach1@review.hh.local",
+   "rating": 4,
+   "comment": "Máy đẹp, chạy ổn. Quạt kêu hơi to khi chạy tác vụ nặng.",
+   "daysAgo": 63
+  },
+  {
+   "code": 35,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 15
+  },
+  {
+   "code": 35,
+   "user": "khach10@review.hh.local",
+   "rating": 5,
+   "comment": "Cấu hình mạnh, mở nhiều ứng dụng cùng lúc vẫn mượt.",
+   "daysAgo": 62
+  },
+  {
+   "code": 35,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 14
+  },
+  {
+   "code": 35,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Pin trâu, mỏng nhẹ, mang đi học đi làm rất tiện.",
+   "daysAgo": 25
+  },
+  {
+   "code": 35,
+   "user": "khach8@review.hh.local",
+   "rating": 3,
+   "comment": "Cũng được, nhưng kỳ vọng ban đầu cao hơn một chút.",
+   "daysAgo": 2
+  },
+  {
+   "code": 36,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 82
+  },
+  {
+   "code": 36,
+   "user": "khach5@review.hh.local",
+   "rating": 4,
+   "comment": "Máy đẹp, chạy ổn. Quạt kêu hơi to khi chạy tác vụ nặng.",
+   "daysAgo": 14
+  },
+  {
+   "code": 36,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 57
+  },
+  {
+   "code": 36,
+   "user": "khach7@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 65
+  },
+  {
+   "code": 37,
+   "user": "khach1@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 23
+  },
+  {
+   "code": 37,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Máy chạy nhanh, màn hình đẹp, bàn phím gõ êm. Làm việc cả ngày vẫn mát.",
+   "daysAgo": 5
+  },
+  {
+   "code": 37,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 65
+  },
+  {
+   "code": 37,
+   "user": "khach2@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 63
+  },
+  {
+   "code": 38,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 13
+  },
+  {
+   "code": 38,
+   "user": "khach1@review.hh.local",
+   "rating": 4,
+   "comment": "Hiệu năng tốt, loa hơi nhỏ. Nhìn chung rất hài lòng.",
+   "daysAgo": 83
+  },
+  {
+   "code": 39,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 69
+  },
+  {
+   "code": 39,
+   "user": "khach7@review.hh.local",
+   "rating": 4,
+   "comment": "Máy đẹp, chạy ổn. Quạt kêu hơi to khi chạy tác vụ nặng.",
+   "daysAgo": 11
+  },
+  {
+   "code": 39,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Cấu hình mạnh, mở nhiều ứng dụng cùng lúc vẫn mượt.",
+   "daysAgo": 42
+  },
+  {
+   "code": 39,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Pin trâu, mỏng nhẹ, mang đi học đi làm rất tiện.",
+   "daysAgo": 73
+  },
+  {
+   "code": 40,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Pin trâu, mỏng nhẹ, mang đi học đi làm rất tiện.",
+   "daysAgo": 68
+  },
+  {
+   "code": 40,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 16
+  },
+  {
+   "code": 40,
+   "user": "khach2@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 45
+  },
+  {
+   "code": 40,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Cấu hình mạnh, mở nhiều ứng dụng cùng lúc vẫn mượt.",
+   "daysAgo": 88
+  },
+  {
+   "code": 40,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 37
+  },
+  {
+   "code": 41,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 64
+  },
+  {
+   "code": 41,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Pin trâu, mỏng nhẹ, mang đi học đi làm rất tiện.",
+   "daysAgo": 61
+  },
+  {
+   "code": 42,
+   "user": "khach6@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 8
+  },
+  {
+   "code": 42,
+   "user": "khach12@review.hh.local",
+   "rating": 4,
+   "comment": "Máy đẹp, chạy ổn. Quạt kêu hơi to khi chạy tác vụ nặng.",
+   "daysAgo": 50
+  },
+  {
+   "code": 42,
+   "user": "khach10@review.hh.local",
+   "rating": 5,
+   "comment": "Cấu hình mạnh, mở nhiều ứng dụng cùng lúc vẫn mượt.",
+   "daysAgo": 32
+  },
+  {
+   "code": 42,
+   "user": "khach9@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 26
+  },
+  {
+   "code": 43,
+   "user": "khach10@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 2
+  },
+  {
+   "code": 43,
+   "user": "khach2@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 15
+  },
+  {
+   "code": 43,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 76
+  },
+  {
+   "code": 43,
+   "user": "khach12@review.hh.local",
+   "rating": 3,
+   "comment": "Tạm được so với giá tiền, không có gì quá nổi bật.",
+   "daysAgo": 58
+  },
+  {
+   "code": 44,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 44
+  },
+  {
+   "code": 44,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 22
+  },
+  {
+   "code": 44,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 90
+  },
+  {
+   "code": 45,
+   "user": "khach2@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 63
+  },
+  {
+   "code": 45,
+   "user": "khach3@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 8
+  },
+  {
+   "code": 45,
+   "user": "khach10@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 52
+  },
+  {
+   "code": 45,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Đeo thoải mái cả ngày, thông báo nhận đầy đủ, màn hình sáng rõ ngoài trời.",
+   "daysAgo": 15
+  },
+  {
+   "code": 46,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 76
+  },
+  {
+   "code": 46,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Tính năng nhiều, pin ổn. Đo nhịp tim thỉnh thoảng lệch một chút.",
+   "daysAgo": 66
+  },
+  {
+   "code": 47,
+   "user": "khach6@review.hh.local",
+   "rating": 4,
+   "comment": "Tính năng nhiều, pin ổn. Đo nhịp tim thỉnh thoảng lệch một chút.",
+   "daysAgo": 46
+  },
+  {
+   "code": 47,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 26
+  },
+  {
+   "code": 47,
+   "user": "khach12@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 7
+  },
+  {
+   "code": 47,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Đeo thoải mái cả ngày, thông báo nhận đầy đủ, màn hình sáng rõ ngoài trời.",
+   "daysAgo": 3
+  },
+  {
+   "code": 47,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 66
+  },
+  {
+   "code": 48,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 85
+  },
+  {
+   "code": 48,
+   "user": "khach7@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 30
+  },
+  {
+   "code": 48,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 47
+  },
+  {
+   "code": 48,
+   "user": "khach11@review.hh.local",
+   "rating": 3,
+   "comment": "Tạm được so với giá tiền, không có gì quá nổi bật.",
+   "daysAgo": 81
+  },
+  {
+   "code": 49,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Đeo thoải mái cả ngày, thông báo nhận đầy đủ, màn hình sáng rõ ngoài trời.",
+   "daysAgo": 35
+  },
+  {
+   "code": 49,
+   "user": "khach1@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng tốt, kết nối điện thoại ổn định. Dây đeo hơi cứng lúc đầu.",
+   "daysAgo": 16
+  },
+  {
+   "code": 49,
+   "user": "khach12@review.hh.local",
+   "rating": 3,
+   "comment": "Tạm được so với giá tiền, không có gì quá nổi bật.",
+   "daysAgo": 54
+  },
+  {
+   "code": 49,
+   "user": "khach10@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 21
+  },
+  {
+   "code": 50,
+   "user": "khach7@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 65
+  },
+  {
+   "code": 50,
+   "user": "khach12@review.hh.local",
+   "rating": 3,
+   "comment": "Dùng được, pin không lâu như quảng cáo, một số tính năng ít dùng đến.",
+   "daysAgo": 86
+  },
+  {
+   "code": 50,
+   "user": "khach3@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 62
+  },
+  {
+   "code": 50,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 34
+  },
+  {
+   "code": 50,
+   "user": "khach8@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 84
+  },
+  {
+   "code": 51,
+   "user": "khach4@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng tốt, kết nối điện thoại ổn định. Dây đeo hơi cứng lúc đầu.",
+   "daysAgo": 2
+  },
+  {
+   "code": 51,
+   "user": "khach9@review.hh.local",
+   "rating": 5,
+   "comment": "Đồng hồ đẹp, theo dõi sức khỏe và giấc ngủ khá chính xác, pin dùng được vài ngày.",
+   "daysAgo": 61
+  },
+  {
+   "code": 51,
+   "user": "khach12@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 64
+  },
+  {
+   "code": 51,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 85
+  },
+  {
+   "code": 52,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Đồng hồ đẹp, theo dõi sức khỏe và giấc ngủ khá chính xác, pin dùng được vài ngày.",
+   "daysAgo": 80
+  },
+  {
+   "code": 52,
+   "user": "khach5@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 48
+  },
+  {
+   "code": 52,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 27
+  },
+  {
+   "code": 52,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 8
+  },
+  {
+   "code": 52,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 37
+  },
+  {
+   "code": 53,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Đeo thoải mái cả ngày, thông báo nhận đầy đủ, màn hình sáng rõ ngoài trời.",
+   "daysAgo": 76
+  },
+  {
+   "code": 53,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 25
+  },
+  {
+   "code": 53,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 89
+  },
+  {
+   "code": 54,
+   "user": "khach12@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng tốt, kết nối điện thoại ổn định. Dây đeo hơi cứng lúc đầu.",
+   "daysAgo": 56
+  },
+  {
+   "code": 54,
+   "user": "khach4@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 13
+  },
+  {
+   "code": 54,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 38
+  },
+  {
+   "code": 54,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 34
+  },
+  {
+   "code": 54,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 11
+  },
+  {
+   "code": 55,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 88
+  },
+  {
+   "code": 55,
+   "user": "khach10@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 33
+  },
+  {
+   "code": 55,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Đeo thoải mái cả ngày, thông báo nhận đầy đủ, màn hình sáng rõ ngoài trời.",
+   "daysAgo": 41
+  },
+  {
+   "code": 56,
+   "user": "khach6@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng tốt, kết nối điện thoại ổn định. Dây đeo hơi cứng lúc đầu.",
+   "daysAgo": 25
+  },
+  {
+   "code": 56,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 82
+  },
+  {
+   "code": 56,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 51
+  },
+  {
+   "code": 56,
+   "user": "khach7@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 62
+  },
+  {
+   "code": 56,
+   "user": "khach2@review.hh.local",
+   "rating": 3,
+   "comment": "Cũng được, nhưng kỳ vọng ban đầu cao hơn một chút.",
+   "daysAgo": 40
+  },
+  {
+   "code": 57,
+   "user": "khach9@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 23
+  },
+  {
+   "code": 57,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Kết nối nhanh, pin dùng cả ngày, micro gọi điện rõ.",
+   "daysAgo": 81
+  },
+  {
+   "code": 58,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Kết nối nhanh, pin dùng cả ngày, micro gọi điện rõ.",
+   "daysAgo": 69
+  },
+  {
+   "code": 58,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 25
+  },
+  {
+   "code": 58,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 62
+  },
+  {
+   "code": 58,
+   "user": "khach9@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 65
+  },
+  {
+   "code": 59,
+   "user": "khach4@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 80
+  },
+  {
+   "code": 59,
+   "user": "khach7@review.hh.local",
+   "rating": 3,
+   "comment": "Nghe nhạc ổn, chống ồn ở mức trung bình, pin xuống hơi nhanh.",
+   "daysAgo": 57
+  },
+  {
+   "code": 59,
+   "user": "khach12@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 45
+  },
+  {
+   "code": 60,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 48
+  },
+  {
+   "code": 60,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 89
+  },
+  {
+   "code": 60,
+   "user": "khach11@review.hh.local",
+   "rating": 3,
+   "comment": "Dùng bình thường, giao hàng ổn. Mong hãng cải thiện thêm.",
+   "daysAgo": 36
+  },
+  {
+   "code": 61,
+   "user": "khach10@review.hh.local",
+   "rating": 3,
+   "comment": "Nghe nhạc ổn, chống ồn ở mức trung bình, pin xuống hơi nhanh.",
+   "daysAgo": 88
+  },
+  {
+   "code": 61,
+   "user": "khach3@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 34
+  },
+  {
+   "code": 61,
+   "user": "khach6@review.hh.local",
+   "rating": 4,
+   "comment": "Chống ồn khá tốt, thỉnh thoảng bị trễ nhẹ khi xem video.",
+   "daysAgo": 17
+  },
+  {
+   "code": 61,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 76
+  },
+  {
+   "code": 61,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 30
+  },
+  {
+   "code": 62,
+   "user": "khach2@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 41
+  },
+  {
+   "code": 62,
+   "user": "khach1@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 28
+  },
+  {
+   "code": 62,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 42
+  },
+  {
+   "code": 62,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 79
+  },
+  {
+   "code": 62,
+   "user": "khach7@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 58
+  },
+  {
+   "code": 63,
+   "user": "khach9@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 51
+  },
+  {
+   "code": 63,
+   "user": "khach2@review.hh.local",
+   "rating": 4,
+   "comment": "Chống ồn khá tốt, thỉnh thoảng bị trễ nhẹ khi xem video.",
+   "daysAgo": 10
+  },
+  {
+   "code": 63,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 4
+  },
+  {
+   "code": 63,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 34
+  },
+  {
+   "code": 63,
+   "user": "khach12@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 56
+  },
+  {
+   "code": 64,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Kết nối nhanh, pin dùng cả ngày, micro gọi điện rõ.",
+   "daysAgo": 86
+  },
+  {
+   "code": 64,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 14
+  },
+  {
+   "code": 65,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Âm thanh ổn trong tầm giá, đeo vừa tai. Hộp sạc hơi to.",
+   "daysAgo": 25
+  },
+  {
+   "code": 65,
+   "user": "khach3@review.hh.local",
+   "rating": 3,
+   "comment": "Tạm được so với giá tiền, không có gì quá nổi bật.",
+   "daysAgo": 73
+  },
+  {
+   "code": 65,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Kết nối nhanh, pin dùng cả ngày, micro gọi điện rõ.",
+   "daysAgo": 23
+  },
+  {
+   "code": 65,
+   "user": "khach1@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 52
+  },
+  {
+   "code": 66,
+   "user": "khach4@review.hh.local",
+   "rating": 3,
+   "comment": "Nghe nhạc ổn, chống ồn ở mức trung bình, pin xuống hơi nhanh.",
+   "daysAgo": 40
+  },
+  {
+   "code": 66,
+   "user": "khach5@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 47
+  },
+  {
+   "code": 66,
+   "user": "khach1@review.hh.local",
+   "rating": 4,
+   "comment": "Hài lòng, chỉ mong shop thêm quà tặng kèm đi theo.",
+   "daysAgo": 70
+  },
+  {
+   "code": 66,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 63
+  },
+  {
+   "code": 67,
+   "user": "khach6@review.hh.local",
+   "rating": 4,
+   "comment": "Âm thanh ổn trong tầm giá, đeo vừa tai. Hộp sạc hơi to.",
+   "daysAgo": 58
+  },
+  {
+   "code": 67,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 18
+  },
+  {
+   "code": 67,
+   "user": "khach2@review.hh.local",
+   "rating": 5,
+   "comment": "Âm thanh hay, bass chắc, chống ồn tốt. Đeo lâu không đau tai.",
+   "daysAgo": 73
+  },
+  {
+   "code": 68,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Âm thanh ổn trong tầm giá, đeo vừa tai. Hộp sạc hơi to.",
+   "daysAgo": 36
+  },
+  {
+   "code": 68,
+   "user": "khach11@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 40
+  },
+  {
+   "code": 68,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 79
+  },
+  {
+   "code": 68,
+   "user": "khach6@review.hh.local",
+   "rating": 5,
+   "comment": "Dùng vài tuần rồi vẫn rất ưng ý, đáng đồng tiền. Sẽ ủng hộ shop tiếp.",
+   "daysAgo": 42
+  },
+  {
+   "code": 68,
+   "user": "khach8@review.hh.local",
+   "rating": 4,
+   "comment": "Dùng khá ổn trong tầm giá, sẽ giới thiệu cho bạn bè.",
+   "daysAgo": 7
+  },
+  {
+   "code": 69,
+   "user": "khach5@review.hh.local",
+   "rating": 4,
+   "comment": "Nhìn chung ổn, dùng mượt, chỉ có giao hàng hơi chậm một chút.",
+   "daysAgo": 12
+  },
+  {
+   "code": 69,
+   "user": "khach7@review.hh.local",
+   "rating": 4,
+   "comment": "Chống ồn khá tốt, thỉnh thoảng bị trễ nhẹ khi xem video.",
+   "daysAgo": 7
+  },
+  {
+   "code": 69,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Mua tặng người thân, ai cũng khen. Rất hài lòng.",
+   "daysAgo": 19
+  },
+  {
+   "code": 70,
+   "user": "khach12@review.hh.local",
+   "rating": 5,
+   "comment": "Hàng chính hãng, nguyên seal, nhân viên tư vấn nhiệt tình.",
+   "daysAgo": 24
+  },
+  {
+   "code": 70,
+   "user": "khach8@review.hh.local",
+   "rating": 5,
+   "comment": "Giá tốt hơn nhiều chỗ khác mà chất lượng vẫn như nhau. Năm sao!",
+   "daysAgo": 24
+  },
+  {
+   "code": 70,
+   "user": "khach10@review.hh.local",
+   "rating": 4,
+   "comment": "Sản phẩm tốt, đúng mô tả. Trừ một sao vì hộp bị móp nhẹ khi nhận.",
+   "daysAgo": 7
+  },
+  {
+   "code": 70,
+   "user": "khach4@review.hh.local",
+   "rating": 5,
+   "comment": "Âm thanh hay, bass chắc, chống ồn tốt. Đeo lâu không đau tai.",
+   "daysAgo": 44
+  },
+  {
+   "code": 70,
+   "user": "khach11@review.hh.local",
+   "rating": 5,
+   "comment": "Sản phẩm rất tốt, đúng như mô tả. Giao hàng nhanh, đóng gói cẩn thận.",
+   "daysAgo": 12
+  }
+ ]
+}
