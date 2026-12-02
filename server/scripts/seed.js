@@ -52,9 +52,9 @@ async function ensureUser(data) {
   }
 
   const adminPassword = process.env.ADMIN_PASSWORD;
-  if (adminPassword) await ensureUser({ name: 'Quản trị H&H', email: process.env.ADMIN_EMAIL || 'admin@hh.vn', password: adminPassword, role: 'admin' });
+  if (adminPassword) await ensureUser({ name: 'Admin', email: process.env.ADMIN_EMAIL || 'admin@gmail.com', password: 123456, role: 'admin' });
   else console.log('Bỏ qua tạo admin: chưa đặt ADMIN_PASSWORD trong .env');
-  if (!env.isProd) await ensureUser({ name: 'Khách H&H', email: 'demo@hh.vn', password: '123456', role: 'user' });
+  if (!env.isProd) await ensureUser({ name: 'Guest', email: 'guest@gmail.com', password: '123456', role: 'user' });
 
   await mongoose.disconnect();
 })().catch(err => { console.error(err); process.exit(1); });

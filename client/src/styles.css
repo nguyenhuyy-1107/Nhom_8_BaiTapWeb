@@ -80,8 +80,8 @@ header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; backg
 .hero h2 { font-size: 28px; line-height: 1.2; }
 .hero .big { color: var(--gold); font-size: 34px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .hero s { opacity: .75; }
-.hero .photo { background: radial-gradient(circle, #fff 0 55%, #ffe3c2 100%); border-radius: 50%; width: 100%; max-width: 270px; aspect-ratio: 1; justify-self: center; display: grid; place-items: center; padding: 22px; }
-.hero .photo img { width: 100%; height: 100%; object-fit: contain; }
+.hero .photo { background: radial-gradient(circle, #fff 0 55%, #ffe3c2 100%); border-radius: 50%; width: 100%; max-width: 270px; aspect-ratio: 1; justify-self: center; display: grid; place-items: center; padding: 30px; overflow: hidden; }
+.hero .photo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .block { display: grid; gap: 12px; margin-bottom: 20px; }
 .block h2 { font-size: 20px; text-transform: uppercase; }
 .picks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -743,3 +743,17 @@ body, .sheet, .panel, .card, .drop, .search, input, select, textarea {
   }
   .form-grid-2 { grid-template-columns: minmax(0, 1fr); }
 }
+
+.main-wrap { position: relative; }
+.main-wrap .main-img { display: block; }
+.gal-arrow { position: absolute; top: 50%; translate: 0 -50%; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.92); color: var(--red); box-shadow: 0 3px 12px rgba(0,0,0,.35); cursor: pointer; }
+.gal-arrow:hover { background: var(--red); color: #fff; }
+.gal-arrow.prev { left: 12px; }
+.gal-arrow.prev svg { rotate: 180deg; }
+.gal-arrow.next { right: 12px; }
+[data-theme="dark"] .gal-arrow { background: rgba(27, 31, 43, .92); color: #ff6b81; border: 1px solid var(--edge); }
+[data-theme="dark"] .gal-arrow:hover { background: var(--red); color: #fff; }
+
+.price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.stock-badge { align-self: center; font-size: 13px; font-weight: 600; color: var(--ok); background: rgba(19, 122, 69, .1); border-radius: 999px; padding: 3px 10px; }
+.stock-badge.none { color: var(--muted); background: var(--paper); }

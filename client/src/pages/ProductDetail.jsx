@@ -104,6 +104,7 @@ export default function ProductDetail() {
 
   const available = p.stock?.[city] || 0;
   const safeQty = available > 0 ? Math.min(qty, available) : 1;
+  const stepPicture = d => setPicture(i => (i + d + p.images.length) % p.images.length);
 
   const buildPayload = () => ({
     id: p.id,
@@ -137,7 +138,15 @@ export default function ProductDetail() {
         <h1>{p.name}</h1>
         <div className="split">
           <div className="gallery">
-            <img className="main-img" src={p.images[picture]} alt={p.name} />
+            <div className="main-wrap">
+              <img className="main-img" src={p.images[picture]} alt={p.name} />
+              {p.images.length > 1 && (
+                <>
+                <button className="gal-arrow prev" type="button" aria-label="Ảnh trước" onClick={() => stepPicture(-1)}><Icon id="chev" /></button>
+                <button className="gal-arrow next" type="button" aria-label="Ảnh tiếp theo" onClick={() => stepPicture(1)}><Icon id="chev" /></button>
+                </>
+              )}
+            </div>
             <div className="thumbs">
               {p.images.map((s, i) => (
                 <button key={i} type="button" aria-label={`Xem ảnh ${i + 1}`} aria-pressed={i === picture} onClick={() => setPicture(i)}><img src={s} alt="" /></button>
@@ -145,17 +154,15 @@ export default function ProductDetail() {
             </div>
           </div>
           <div className="info">
-            <div>
-              <span className="price">{vnd(p.price)}</span>{' '}
-              {p.discount > 0 && <><span className="old">{vnd(p.oldPrice)}</span> <b className="error">-{p.discount}%</b></>}
+            <div className="price-row">
+              <span className="price">{vnd(p.price)}</span>
+              {p.discount > 0 && <><span className="old">{vnd(p.oldPrice)}</span><b className="error">-{p.discount}%</b></>}
+              <span className={`stock-badge${available ? '' : ' none'}`}>
+                {available ? `Còn ${available} sản phẩm` : 'Tạm hết hàng'} · {CITIES[city]}
+              </span>
             </div>
             {p.rating.count > 0 && <div><span className="stars">{stars(p.rating.average)}</span> {p.rating.average}/5 ({p.rating.count} đánh giá)</div>}
             <p>{p.description}</p>
-            <div className="cities">
-              {Object.entries(CITIES).map(([k, v]) => (
-                <div key={k} className={`city-row${k === city ? ' on' : ''}`}><span>{v}</span><b>{p.stock[k] ? `Còn ${p.stock[k]} sản phẩm` : 'Tạm hết'}</b></div>
-              ))}
-            </div>
 
             <div className="buy-box">
               {available > 0 && (
