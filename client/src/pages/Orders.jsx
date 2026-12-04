@@ -1,18 +1,33 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
 import Icon from '../components/Icon';
-import { cancelOrder } from '../store/cartSlice';
+import { api, errorText } from '../api';
 import { dateVi, vnd } from '../utils/format';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 
 export default function Orders() {
   useDocumentTitle('Đơn hàng của tôi');
-  const dispatch = useDispatch();
-  const orders = useSelector(s => s.cart.orders);
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  const handleCancel = id => {
-    if (window.confirm(`Bạn có chắc muốn hủy đơn hàng #${id}?`)) {
-      dispatch(cancelOrder(id));
+  const load = useCallback(() => {
+    setLoading(true);
+    api('/orders/me')
+      .then(setOrders)
+      .catch(e => setError(errorText(e)))
+      .finally(() => setLoading(false));
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const handleCancel = async o => {
+    if (!window.confirm(`Bạn có chắc muốn hủy đơn hàng #${o.code}?`)) return;
+    setError('');
+    try {
+      const updated = await api(`/orders/${o.id}/cancel`, { method: 'PATCH' });
+      setOrders(list => list.map(x => (x.id === updated.id ? updated : x)));
+    } catch (e) {
+      setError(errorText(e));
     }
   };
 
@@ -27,7 +42,11 @@ export default function Orders() {
         <Link className="chip" to="/products" style={{ textDecoration: 'none' }}>Tiếp tục mua sắm</Link>
       </div>
 
-      {orders.length === 0 ? (
+      {error && <p className="error" role="alert">{error}</p>}
+
+      {loading ? (
+        <div className="panel state" role="status">Đang tải đơn hàng…</div>
+      ) : orders.length === 0 ? (
         <div className="panel state">
           <Icon id="box" className="empty-icon" />
           <b>Bạn chưa có đơn hàng nào.</b>
@@ -39,7 +58,7 @@ export default function Orders() {
             <article key={o.id} className="panel order-card">
               <div className="order-card-head">
                 <div>
-                  <b>Đơn hàng #{o.id}</b>
+                  <b>Đơn hàng #{o.code}</b>
                   <span className="muted-txt"> · Ngày đặt: {dateVi(o.createdAt)} · Thanh toán: {o.paymentMethod}</span>
                 </div>
                 <span className={`status-pill ${o.status === 'Đã hủy' ? 'canceled' : 'active'}`}>
@@ -49,10 +68,10 @@ export default function Orders() {
 
               <div className="order-items-box">
                 {o.items.map(i => (
-                  <div key={i.id} className="checkout-mini-item">
+                  <div key={i.product} className="checkout-mini-item">
                     <img src={i.image} alt={i.name} />
                     <div>
-                      <Link className="cart-title" to={`/products/${i.id}`}>{i.name}</Link>
+                      <Link className="cart-title" to={`/products/${i.product}`}>{i.name}</Link>
                       <small className="muted-txt">Số lượng: {i.qty} × {vnd(i.price)}</small>
                     </div>
                     <b>{vnd(i.price * i.qty)}</b>
@@ -67,7 +86,7 @@ export default function Orders() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                   <span>Tổng COD: <b className="price">{vnd(o.total)}</b></span>
                   {o.status === 'Đang xử lý' && (
-                    <button className="link danger" type="button" onClick={() => handleCancel(o.id)}>
+                    <button className="link danger" type="button" onClick={() => handleCancel(o)}>
                       Hủy đơn
                     </button>
                   )}
