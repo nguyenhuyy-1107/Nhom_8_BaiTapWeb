@@ -27,7 +27,6 @@ export default function Login() {
     <div className="panel auth-card">
       <h1>Đăng nhập H&amp;H</h1>
       <form onSubmit={submit}>
-        {import.meta.env.DEV && <p className="note">Bản dev: sau khi chạy <b>npm run seed</b> có thể dùng <b>demo@hh.vn</b> / <b>123456</b>.</p>}
         <label>Email<input type="email" required autoComplete="email" value={form.email} onChange={set('email')} /></label>
         <label>Mật khẩu<input type="password" required autoComplete="current-password" value={form.password} onChange={set('password')} /></label>
         {error && <p className="error" role="alert">{error}</p>}

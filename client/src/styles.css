@@ -31,8 +31,7 @@ header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; backg
 .menu-wrap { position: relative; }
 .drop { z-index: 3; position: absolute; top: 48px; left: 0; width: 220px; background: var(--card); color: var(--ink); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.28); padding: 6px; }
 .search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; background: var(--card); color: var(--ink); border-radius: 10px; padding: 0 12px; }
-.search input { border: 0; outline: 0; flex: 1; min-width: 0; background: transparent; }
-.search:focus-within { outline: 3px solid var(--gold); }
+.search input[type="search"] { border: 0; outline: 0; flex: 1; min-width: 0; width: auto; padding: 0; border-radius: 0; background: transparent; }.search:focus-within { outline: 3px solid var(--gold); }
 #userBtn span { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
 
 .stage { position: relative; background:
