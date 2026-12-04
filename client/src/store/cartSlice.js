@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 export const CART_KEY = 'hh-cart';
-export const ORDERS_KEY = 'hh-orders';
 
 const loadArray = key => {
   try {
@@ -17,7 +16,6 @@ const slice = createSlice({
   name: 'cart',
   initialState: {
     items: loadArray(CART_KEY),
-    orders: loadArray(ORDERS_KEY),
   },
   reducers: {
     addItem(state, { payload }) {
@@ -62,34 +60,10 @@ const slice = createSlice({
     clearCart(state) {
       state.items = [];
     },
-    placeOrder(state, { payload }) {
-      const order = {
-        id: payload.id || `DH${Date.now().toString().slice(-6)}`,
-        createdAt: new Date().toISOString(),
-        paymentMethod: 'COD',
-        status: 'Đang xử lý',
-        userEmail: payload.userEmail || null,
-        customer: payload.customer,
-        items: payload.items,
-        subtotal: payload.subtotal,
-        shippingFee: payload.shippingFee,
-        discountAmount: payload.discountAmount || 0,
-        couponCode: payload.couponCode || '',
-        total: payload.total,
-      };
-      state.orders.unshift(order);
-      state.items = [];
-    },
-    cancelOrder(state, { payload: id }) {
-      const order = state.orders.find(o => o.id === id);
-      if (order && order.status === 'Đang xử lý') {
-        order.status = 'Đã hủy';
-      }
-    },
   },
 });
 
-export const { addItem, updateQty, removeItem, clearCart, placeOrder, cancelOrder } = slice.actions;
+export const { addItem, updateQty, removeItem, clearCart } = slice.actions;
 export const selectCartCount = s => s.cart.items.reduce((sum, i) => sum + i.qty, 0);
 export const selectCartSubtotal = s => s.cart.items.reduce((sum, i) => sum + i.price * i.qty, 0);
 export default slice.reducer;

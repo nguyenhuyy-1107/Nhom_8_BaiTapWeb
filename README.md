@@ -25,8 +25,8 @@ hh-store/
 │     └─ api.js            Hàm gọi API duy nhất
 ├─ server/
 │  ├─ src/
-│  │  ├─ models/           User, Category, Product, Review
-│  │  ├─ controllers/      auth, products, categories, reviews, users
+│  │  ├─ models/           User, Category, Product, Review, Order
+│  │  ├─ controllers/      auth, products, categories, reviews, users, orders
 │  │  ├─ routes/           Khai báo đường dẫn API
 │  │  ├─ middleware/       auth (JWT + phân quyền), errorHandler, rateLimit
 │  │  └─ services/         catalog (ghép dữ liệu), mobileapi (ảnh/thông số thật), art (ảnh minh họa)

@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import products from './productsSlice';
 import settings, { CITY_KEY, THEME_KEY } from './settingsSlice';
-import cart, { CART_KEY, ORDERS_KEY } from './cartSlice';
+import cart, { CART_KEY } from './cartSlice';
 
 const store = configureStore({ reducer: { products, settings, cart } });
 
@@ -15,7 +15,6 @@ let prev = {
   city: store.getState().settings.city,
   theme: store.getState().settings.theme,
   items: store.getState().cart.items,
-  orders: store.getState().cart.orders,
 };
 
 applyTheme(prev.theme);
@@ -37,11 +36,6 @@ store.subscribe(() => {
   if (c.items !== prev.items) {
     prev.items = c.items;
     try { localStorage.setItem(CART_KEY, JSON.stringify(c.items)); } catch {}
-  }
-
-  if (c.orders !== prev.orders) {
-    prev.orders = c.orders;
-    try { localStorage.setItem(ORDERS_KEY, JSON.stringify(c.orders)); } catch {}
   }
 });
 
