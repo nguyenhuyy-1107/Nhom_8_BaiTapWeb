@@ -8,6 +8,7 @@ const User = require('../src/models/User');
 const Category = require('../src/models/Category');
 const Product = require('../src/models/Product');
 const Review = require('../src/models/Review');
+const Order = require('../src/models/Order');
 
 const CATEGORIES = [
   { slug: 'phone', name: 'Điện thoại', shortName: 'Điện thoại' },
@@ -26,7 +27,7 @@ async function ensureUser(data) {
   await mongoose.connect(env.mongoUri);
   const items = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'products.json'), 'utf8'));
 
-  await Promise.all([Product.deleteMany({}), Category.deleteMany({}), Review.deleteMany({})]);
+  await Promise.all([Product.deleteMany({}), Category.deleteMany({}), Review.deleteMany({}), Order.deleteMany({})]);
   const cats = Object.fromEntries((await Category.insertMany(CATEGORIES)).map(c => [c.slug, c._id]));
   for (const p of items) {
     const { id, category, ...rest } = p;

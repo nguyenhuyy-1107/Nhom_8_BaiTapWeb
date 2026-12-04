@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Icon from '../components/Icon';
+import { useAuth } from '../context/AuthContext';
 import { clearCart, removeItem, selectCartCount, selectCartSubtotal, updateQty } from '../store/cartSlice';
 import { CITIES, vnd } from '../utils/format';
 import useDocumentTitle from '../hooks/useDocumentTitle';
@@ -13,7 +14,7 @@ export default function Cart() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const items = useSelector(s => s.cart.items);
-  const orders = useSelector(s => s.cart.orders);
+  const { user } = useAuth();
   const city = useSelector(s => s.settings.city);
   const count = useSelector(selectCartCount);
   const subtotal = useSelector(selectCartSubtotal);
@@ -37,9 +38,9 @@ export default function Cart() {
       <div className="list-head" style={{ marginBottom: 12 }}>
         <h1 style={{ fontSize: 22 }}>Giỏ hàng của bạn {count > 0 ? `(${count} sản phẩm)` : ''}</h1>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          {orders.length > 0 && (
+          {user && (
             <Link className="chip" to="/orders" style={{ textDecoration: 'none' }}>
-              <Icon id="box" /> Đơn hàng đã đặt ({orders.length})
+              <Icon id="box" /> Đơn hàng đã đặt
             </Link>
           )}
           {items.length > 0 && (
@@ -57,7 +58,7 @@ export default function Cart() {
           <span className="muted-txt">Hãy chọn thêm các sản phẩm công nghệ yêu thích để đặt hàng nhé!</span>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
             <Link className="primary" to="/products">Khám phá sản phẩm</Link>
-            {orders.length > 0 && <Link className="more" to="/orders">Xem lịch sử đơn hàng</Link>}
+            {user && <Link className="more" to="/orders">Xem lịch sử đơn hàng</Link>}
           </div>
         </div>
       ) : (

@@ -6,6 +6,7 @@ const products = require('../controllers/products');
 const categories = require('../controllers/categories');
 const reviews = require('../controllers/reviews');
 const users = require('../controllers/users');
+const orders = require('../controllers/orders');
 
 router.get('/health', (_req, res) => res.json({ ok: true }));
 
@@ -34,6 +35,14 @@ router.delete('/products/:id', protect, restrictTo('admin'), products.remove);
 router.get('/products/:productId/reviews', reviews.list);
 router.post('/products/:productId/reviews', protect, reviews.create);
 router.delete('/reviews/:id', protect, reviews.remove);
+
+// Đơn hàng
+router.post('/orders', protect, orders.create);
+router.get('/orders/me', protect, orders.mine);
+router.get('/orders', protect, restrictTo('admin'), orders.list);
+router.get('/orders/:id', protect, orders.detail);
+router.patch('/orders/:id/cancel', protect, orders.cancel);
+router.patch('/orders/:id/status', protect, restrictTo('admin'), orders.setStatus);
 
 // Người dùng (admin)
 router.get('/users', protect, restrictTo('admin'), users.list);

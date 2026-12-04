@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Icon from '../components/Icon';
+import { api, errorText } from '../api';
 import { useAuth } from '../context/AuthContext';
-import { placeOrder, selectCartCount, selectCartSubtotal } from '../store/cartSlice';
+import { clearCart, selectCartCount, selectCartSubtotal } from '../store/cartSlice';
 import { setCity } from '../store/settingsSlice';
 import { CITIES, dateVi, vnd } from '../utils/format';
 import useDocumentTitle from '../hooks/useDocumentTitle';
@@ -35,6 +36,7 @@ export default function Checkout() {
   const [couponMsg, setCouponMsg] = useState({ type: '', text: '' });
   const [error, setError] = useState('');
   const [placed, setPlaced] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }));
 
@@ -65,7 +67,7 @@ export default function Checkout() {
     setCouponMsg({ type: 'ok', text: `Đã áp dụng mã ${code}: −${vnd(off)}` });
   };
 
-  const handleSubmit = e => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setError('');
 
@@ -86,36 +88,31 @@ export default function Checkout() {
       return;
     }
 
-    const orderId = `DH${Date.now().toString().slice(-6)}`;
-    const orderPayload = {
-      id: orderId,
-      userEmail: user?.email || form.email.trim() || null,
+    // Chỉ gửi id + số lượng; giá và tổng tiền do server tính lại từ CSDL
+    const body = {
       customer: {
         name: cleanName,
         phone: cleanPhone,
         email: form.email.trim(),
         city,
-        cityName: CITIES[city],
         address: cleanAddress,
         note: form.note.trim(),
       },
-      items: items.map(i => ({
-        id: i.id,
-        name: i.name,
-        price: i.price,
-        image: i.image,
-        qty: i.qty,
-      })),
-      subtotal,
-      shippingFee,
-      discountAmount,
+      items: items.map(i => ({ id: i.id, qty: i.qty })),
       couponCode: appliedCoupon,
-      total,
     };
 
-    dispatch(placeOrder(orderPayload));
-    setPlaced({ ...orderPayload, createdAt: new Date().toISOString(), status: 'Đang xử lý', paymentMethod: 'COD' });
-    window.scrollTo(0, 0);
+    setBusy(true);
+    try {
+      const order = await api('/orders', { method: 'POST', body });
+      dispatch(clearCart());
+      setPlaced(order);
+      window.scrollTo(0, 0);
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
   };
 
   if (placed) {
@@ -133,7 +130,7 @@ export default function Checkout() {
           </div>
 
           <div className="order-meta">
-            <div><span>Mã đơn hàng:</span><b>#{placed.id}</b></div>
+            <div><span>Mã đơn hàng:</span><b>#{placed.code}</b></div>
             <div><span>Ngày đặt:</span><b>{dateVi(placed.createdAt)}</b></div>
             <div><span>Hình thức thanh toán:</span><b>Thanh toán khi nhận hàng (COD)</b></div>
             <div><span>Trạng thái:</span><b className="ok">{placed.status}</b></div>
@@ -145,7 +142,7 @@ export default function Checkout() {
           <div className="order-items-box">
             <h3>Sản phẩm đã đặt ({placed.items.reduce((s, i) => s + i.qty, 0)})</h3>
             {placed.items.map(i => (
-              <div key={i.id} className="checkout-mini-item">
+              <div key={i.product} className="checkout-mini-item">
                 <img src={i.image} alt={i.name} />
                 <div>
                   <b>{i.name}</b>
@@ -298,8 +295,8 @@ export default function Checkout() {
 
           {error && <p className="error" role="alert">{error}</p>}
 
-          <button className="primary checkout-btn" type="submit">
-            Đặt hàng ngay ({vnd(total)})
+          <button className="primary checkout-btn" type="submit" disabled={busy}>
+            {busy ? 'Đang đặt hàng…' : `Đặt hàng ngay (${vnd(total)})`}
           </button>
           <Link className="link" to="/cart" style={{ justifySelf: 'center' }}>← Quay lại giỏ hàng</Link>
         </aside>

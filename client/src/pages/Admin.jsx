@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { api, errorText } from '../api';
 import { useAuth } from '../context/AuthContext';
-import { vnd } from '../utils/format';
+import { dateVi, vnd } from '../utils/format';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 
 const EMPTY = { name: '', brand: '', category: '', price: '', oldPrice: '', hn: 0, hcm: 0, featured: false, description: '', image: '' };
@@ -124,6 +124,78 @@ function UsersAdmin() {
   );
 }
 
+const ORDER_STATUSES = ['Đang xử lý', 'Đã xác nhận', 'Đang giao', 'Đã giao', 'Đã hủy'];
+// Phải khớp với STATUS_FLOW trong server/src/config/shop.js
+const NEXT_STATUS = {
+  'Đang xử lý': ['Đã xác nhận', 'Đã hủy'],
+  'Đã xác nhận': ['Đang giao', 'Đã hủy'],
+  'Đang giao': ['Đã giao', 'Đã hủy'],
+  'Đã giao': [],
+  'Đã hủy': [],
+};
+
+function OrdersAdmin() {
+  const [data, setData] = useState({ items: [], page: 1, pages: 1, total: 0 });
+  const [page, setPage] = useState(1);
+  const [status, setStatus] = useState('');
+  const [q, setQ] = useState('');
+  const [error, setError] = useState('');
+
+  const load = useCallback(() => {
+    const qs = new URLSearchParams({ page, limit: 10 });
+    if (status) qs.set('status', status);
+    if (q) qs.set('q', q);
+    return api(`/orders?${qs}`).then(setData).catch(e => setError(errorText(e)));
+  }, [page, status, q]);
+  useEffect(() => { load(); }, [load]);
+
+  const change = async (o, next) => {
+    if (next === 'Đã hủy' && !window.confirm(`Hủy đơn #${o.code}? Hàng sẽ được cộng lại vào kho.`)) return;
+    setError('');
+    try { await api(`/orders/${o.id}/status`, { method: 'PATCH', body: { status: next } }); load(); } catch (e) { setError(errorText(e)); }
+  };
+
+  return (
+    <>
+      <div className="list-head">
+        <input className="admin-search" type="search" placeholder="Tìm mã đơn, SĐT, tên…" value={q} onChange={e => { setQ(e.target.value); setPage(1); }} />
+        <select value={status} aria-label="Lọc trạng thái" onChange={e => { setStatus(e.target.value); setPage(1); }}>
+          <option value="">Tất cả trạng thái</option>
+          {ORDER_STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
+        </select>
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
+
+      <div className="table-wrap">
+        <table className="admin-table">
+          <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Khách hàng</th><th>Sản phẩm</th><th>Tổng</th><th>Trạng thái</th></tr></thead>
+          <tbody>
+            {data.items.map(o => (
+              <tr key={o.id}>
+                <td><b>#{o.code}</b></td>
+                <td>{dateVi(o.createdAt)}</td>
+                <td>{o.customer.name}<br /><small className="muted-txt">{o.customer.phone} · {o.customer.cityName}</small></td>
+                <td>{o.items.map(i => <div key={i.product}><small>{i.qty} × {i.name}</small></div>)}</td>
+                <td>{vnd(o.total)}</td>
+                <td>
+                  <select value={o.status} disabled={NEXT_STATUS[o.status].length === 0} aria-label={`Trạng thái đơn ${o.code}`} onChange={e => change(o, e.target.value)}>
+                    {[o.status, ...NEXT_STATUS[o.status]].map(s => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="pager">
+        <button className="chip" type="button" disabled={page <= 1} onClick={() => setPage(p => p - 1)}>Trước</button>
+        <span>Trang {data.page}/{Math.max(data.pages, 1)} · {data.total} đơn hàng</span>
+        <button className="chip" type="button" disabled={page >= data.pages} onClick={() => setPage(p => p + 1)}>Sau</button>
+      </div>
+    </>
+  );
+}
+
 export default function Admin() {
   useDocumentTitle('Quản trị');
   const [tab, setTab] = useState('products');
@@ -132,9 +204,12 @@ export default function Admin() {
       <h1>Quản trị</h1>
       <div className="chips">
         <button className="chip" type="button" aria-pressed={tab === 'products'} onClick={() => setTab('products')}>Sản phẩm</button>
+        <button className="chip" type="button" aria-pressed={tab === 'orders'} onClick={() => setTab('orders')}>Đơn hàng</button>
         <button className="chip" type="button" aria-pressed={tab === 'users'} onClick={() => setTab('users')}>Người dùng</button>
       </div>
-      {tab === 'products' ? <ProductsAdmin /> : <UsersAdmin />}
+      {tab === 'products' && <ProductsAdmin />}
+      {tab === 'orders' && <OrdersAdmin />}
+      {tab === 'users' && <UsersAdmin />}
     </section>
   );
 }
