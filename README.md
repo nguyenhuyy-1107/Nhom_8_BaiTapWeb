@@ -105,3 +105,24 @@ npm run dev:client
 ### 2. Tài khoản
 | Admin | Email và mật khẩu đặt trong `ADMIN_EMAIL`, `ADMIN_PASSWORD` |
 | Người dùng thử | `guest@gmail.com` / `123456` (chỉ có khi chạy ở chế độ phát triển) |
+
+## Thành viên nhóm và công việc
+
+1.Nguyễn Hoàng Gia Huy - B25DCCC079
+- Phụ trách Trang chủ 
+- Đăng nhập & Đăng ký
+- Đánh giá & Bình luận 
+- Hồ sơ người dùng.
+
+2.Nguyễn Mạnh Hùng - 
+- Phụ trách Giỏ hàng & Thanh toán.
+- Quản lý đơn hàng 
+- Thiết kế CSDL MongoDB
+- Giao diện quản trị 
+- Giao diện sáng/tối.
+
+3.Dương Văn Thành - B25DCCC207
+- Phụ trách Trang danh sách.
+- Trang Chi tiết sản phẩm
+- Tính năng Lọc sản phẩm 
+- Trang Chi tiết sản phẩm 
